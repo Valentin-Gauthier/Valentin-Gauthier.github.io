@@ -1,11 +1,38 @@
 :root {
+  color-scheme: dark;
+  --bg: #09090b;
+  --surface: #18181b;
+  --surface-hover: #27272a;
+  --text-main: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --border: #27272a;
+  --accent: #60a5fa;
+  --accent-soft-bg: rgba(59, 130, 246, 0.14);
+  --accent-soft-bg-hover: rgba(59, 130, 246, 0.24);
+  --accent-soft-border: rgba(96, 165, 250, 0.35);
+  --btn-bg: #2563eb;
+  --btn-bg-hover: #3b82f6;
+  --btn-text: #ffffff;
+  --card-shadow: rgba(0, 0, 0, 0.35);
+  --error: #f87171;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
   --bg: #fafafa;
   --surface: #ffffff;
+  --surface-hover: #f4f4f5;
   --text-main: #18181b;
   --text-muted: #52525b;
   --border: #e4e4e7;
   --accent: #2563eb;
-  --accent-hover: #1d4ed8;
+  --accent-soft-bg: #eff6ff;
+  --accent-soft-bg-hover: #dbeafe;
+  --accent-soft-border: #bfdbfe;
+  --btn-bg: #2563eb;
+  --btn-bg-hover: #1d4ed8;
+  --btn-text: #ffffff;
+  --card-shadow: rgba(0, 0, 0, 0.04);
   --error: #dc2626;
 }
 
@@ -23,15 +50,17 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Barre de navigation */
+/* Navigation bar */
 header {
   background-color: var(--surface);
   border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
   z-index: 10;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .nav-container {
@@ -58,6 +87,13 @@ header {
   font-size: 0.95rem;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
 nav {
   display: flex;
   flex-wrap: wrap;
@@ -78,16 +114,37 @@ nav {
 
 .tab-btn:hover {
   color: var(--text-main);
-  background-color: var(--bg);
+  background-color: var(--surface-hover);
 }
 
 .tab-btn.active {
   color: var(--accent);
-  background-color: #eff6ff;
-  border-color: #bfdbfe;
+  background-color: var(--accent-soft-bg);
+  border-color: var(--accent-soft-border);
 }
 
-/* Contenu principal */
+.theme-toggle {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--text-main);
+  border-color: var(--accent);
+  background-color: var(--surface-hover);
+}
+
+/* Main content */
 main {
   flex: 1;
   width: 100%;
@@ -130,7 +187,7 @@ main {
   color: var(--text-muted);
 }
 
-/* Cartes d'accès rapide sur l'accueil */
+/* Home quick-access cards */
 .home-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -149,13 +206,13 @@ main {
   justify-content: space-between;
   gap: 0.65rem;
   cursor: pointer;
-  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
 }
 
 .home-card:hover {
   transform: translateY(-2px);
   border-color: var(--accent);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 4px 12px var(--card-shadow);
 }
 
 .home-card-title {
@@ -177,7 +234,7 @@ main {
   margin-top: 0.25rem;
 }
 
-/* Section Publications */
+/* Publications section */
 .publications-list {
   display: flex;
   flex-direction: column;
@@ -232,19 +289,19 @@ main {
   font-weight: 500;
   color: var(--accent);
   text-decoration: none;
-  border: 1px solid #bfdbfe;
-  background-color: #eff6ff;
+  border: 1px solid var(--accent-soft-border);
+  background-color: var(--accent-soft-bg);
   padding: 0.2rem 0.65rem;
   border-radius: 6px;
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .pub-link:hover {
-  background-color: #dbeafe;
+  background-color: var(--accent-soft-bg-hover);
   border-color: var(--accent);
 }
 
-/* Sections par onglets */
+/* Tab sections */
 .tab-section {
   display: none;
 }
@@ -279,7 +336,7 @@ main {
   color: var(--error);
 }
 
-/* Grille de projets */
+/* Projects grid */
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
@@ -296,13 +353,13 @@ main {
   justify-content: space-between;
   text-decoration: none;
   color: inherit;
-  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
 }
 
 .repo-card:hover {
   transform: translateY(-2px);
   border-color: var(--accent);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 4px 12px var(--card-shadow);
 }
 
 .repo-title {
@@ -346,7 +403,7 @@ main {
   display: inline-block;
 }
 
-/* Section CV */
+/* CV section */
 .cv-toolbar {
   display: flex;
   justify-content: space-between;
@@ -358,8 +415,8 @@ main {
 
 .btn-primary {
   display: inline-block;
-  background-color: var(--accent);
-  color: #ffffff;
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
   text-decoration: none;
   padding: 0.55rem 1.1rem;
   border-radius: 6px;
@@ -369,7 +426,7 @@ main {
 }
 
 .btn-primary:hover {
-  background-color: var(--accent-hover);
+  background-color: var(--btn-bg-hover);
 }
 
 .cv-viewer {
@@ -383,6 +440,10 @@ main {
 .fallback-msg {
   padding: 2rem;
   color: var(--text-muted);
+}
+
+.fallback-msg a {
+  color: var(--accent);
 }
 
 footer {

@@ -1,9 +1,15 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Valentin Gauthier</title>
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem("theme");
+      document.documentElement.dataset.theme = savedTheme === "light" ? "light" : "dark";
+    })();
+  </script>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
@@ -11,24 +17,29 @@
 
   <header>
     <div class="nav-container">
-      <a href="#home" class="brand" data-tab-link="home">Valentin Gauthier <span>— M2 IA</span></a>
-      <nav aria-label="Navigation principale">
-        <button class="tab-btn active" data-target="home" aria-current="page">Accueil</button>
-        <button class="tab-btn" data-target="projects">Projets GitHub</button>
-        <button class="tab-btn" data-target="publications">Publications</button>
-        <button class="tab-btn" data-target="cv">CV</button>
-      </nav>
+      <a href="#home" class="brand" data-tab-link="home">Valentin Gauthier <span>— MSc AI</span></a>
+      <div class="header-actions">
+        <nav aria-label="Main navigation">
+          <button class="tab-btn active" data-target="home" aria-current="page">Home</button>
+          <button class="tab-btn" data-target="projects">GitHub Projects</button>
+          <button class="tab-btn" data-target="publications">Publications</button>
+          <button class="tab-btn" data-target="cv">CV</button>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+          <span class="theme-icon" aria-hidden="true">☀</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main>
-    <!-- Onglet 1 : Accueil -->
+    <!-- Tab 1: Home -->
     <section id="home" class="tab-section active">
       <div class="hero">
         <h1>Machine Learning & Deep Learning</h1>
         <p>
-          Étudiant en Master 2 Intelligence Artificielle. Je m'intéresse à l'apprentissage profond,
-          l'optimisation de modèles, le NLP et la mise en production de systèmes d'IA.
+          Master's student in Artificial Intelligence (M2). My work focuses on deep learning,
+          model optimization, NLP, and deploying AI systems in production.
         </p>
         <div class="tags">
           <span class="tag">PyTorch</span>
@@ -41,52 +52,52 @@
 
       <div class="home-grid">
         <button type="button" class="home-card" data-tab-link="projects">
-          <span class="home-card-title">Projets GitHub</span>
-          <p class="home-card-desc">Explorer mes dépôts publics synchronisés automatiquement depuis GitHub.</p>
-          <span class="home-card-cta">Voir les projets →</span>
+          <span class="home-card-title">GitHub Projects</span>
+          <p class="home-card-desc">Explore my public repositories automatically synced from GitHub.</p>
+          <span class="home-card-cta">View projects →</span>
         </button>
 
         <button type="button" class="home-card" data-tab-link="publications">
           <span class="home-card-title">Publications</span>
-          <p class="home-card-desc">Consulter mes articles de recherche, prépublications et travaux académiques.</p>
-          <span class="home-card-cta">Voir les publications →</span>
+          <p class="home-card-desc">Browse my research papers, preprints, and academic work.</p>
+          <span class="home-card-cta">View publications →</span>
         </button>
 
         <button type="button" class="home-card" data-tab-link="cv">
           <span class="home-card-title">Curriculum Vitae</span>
-          <p class="home-card-desc">Parcours académique, expériences et compétences consultables ou téléchargeables en PDF.</p>
-          <span class="home-card-cta">Consulter le CV →</span>
+          <p class="home-card-desc">Academic background, experience, and skills — viewable online or downloadable as PDF.</p>
+          <span class="home-card-cta">View CV →</span>
         </button>
       </div>
     </section>
 
-    <!-- Onglet 2 : Projets GitHub -->
+    <!-- Tab 2: GitHub Projects -->
     <section id="projects" class="tab-section">
       <div class="section-header">
-        <h2>Projets GitHub</h2>
-        <p>Sélection synchronisée automatiquement depuis mes dépôts publics GitHub.</p>
+        <h2>GitHub Projects</h2>
+        <p>Public repositories automatically synced from my GitHub profile.</p>
       </div>
       <div id="projects-grid" class="projects-grid">
-        <p class="status-msg">Chargement des dépôts...</p>
+        <p class="status-msg">Loading repositories...</p>
       </div>
     </section>
 
-    <!-- Onglet 3 : Publications -->
+    <!-- Tab 3: Publications -->
     <section id="publications" class="tab-section">
       <div class="section-header">
         <h2>Publications</h2>
-        <p>Articles de recherche, prépublications et travaux académiques.</p>
+        <p>Research papers, preprints, and academic work.</p>
       </div>
       <div class="publications-list">
         <div class="empty-state">
-          <p>Aucune publication à afficher pour le moment.</p>
+          <p>No publications to display yet.</p>
         </div>
 
-        <!-- Exemple de carte publication à décommenter pour en ajouter une :
+        <!-- Example publication card (uncomment to add an entry):
         <article class="pub-card">
-          <h3 class="pub-title">Titre de l'article</h3>
-          <p class="pub-authors">Valentin Gauthier, Co-auteur</p>
-          <p class="pub-venue">Conférence / Journal — 2026</p>
+          <h3 class="pub-title">Paper Title</h3>
+          <p class="pub-authors">Valentin Gauthier, Co-author</p>
+          <p class="pub-venue">Conference / Journal — 2026</p>
           <div class="pub-links">
             <a href="#" target="_blank" rel="noopener noreferrer" class="pub-link">PDF</a>
             <a href="#" target="_blank" rel="noopener noreferrer" class="pub-link">arXiv</a>
@@ -97,21 +108,21 @@
       </div>
     </section>
 
-    <!-- Onglet 4 : CV -->
+    <!-- Tab 4: CV -->
     <section id="cv" class="tab-section">
       <div class="cv-toolbar">
         <div class="section-header no-margin">
           <h2>Curriculum Vitae</h2>
-          <p>Consultable en ligne ou téléchargeable au format PDF.</p>
+          <p>View online or download as PDF.</p>
         </div>
         <a href="assets/cv.pdf" download="CV_Valentin_Gauthier.pdf" class="btn-primary">
-          Télécharger le CV (PDF)
+          Download CV (PDF)
         </a>
       </div>
       <object data="assets/cv.pdf" type="application/pdf" class="cv-viewer">
         <p class="fallback-msg">
-          Impossible d'afficher l'aperçu PDF directement dans ce navigateur.
-          <a href="assets/cv.pdf">Clique ici pour ouvrir ou télécharger le CV</a>.
+          Unable to display the PDF preview directly in this browser.
+          <a href="assets/cv.pdf">Click here to open or download the CV</a>.
         </p>
       </object>
     </section>
@@ -119,7 +130,7 @@
 
   <footer>
     <p>
-      Retrouve l'ensemble de mon code sur
+      Find all of my code on
       <a href="https://github.com/Valentin-Gauthier" target="_blank" rel="noopener noreferrer">GitHub (@Valentin-Gauthier)</a>
     </p>
   </footer>

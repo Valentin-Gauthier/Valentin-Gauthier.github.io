@@ -12,6 +12,35 @@ const LANGUAGE_COLORS = {
   Shell: "#89e051"
 };
 
+function initTheme() {
+  const toggleBtn = document.getElementById("theme-toggle");
+  const icon = toggleBtn ? toggleBtn.querySelector(".theme-icon") : null;
+
+  function applyTheme(theme) {
+    const resolved = theme === "light" ? "light" : "dark";
+    document.documentElement.dataset.theme = resolved;
+    localStorage.setItem("theme", resolved);
+
+    if (toggleBtn && icon) {
+      const isDark = resolved === "dark";
+      icon.textContent = isDark ? "☀" : "☾";
+      const label = isDark ? "Switch to light mode" : "Switch to dark mode";
+      toggleBtn.setAttribute("aria-label", label);
+      toggleBtn.setAttribute("title", label);
+    }
+  }
+
+  const savedTheme = localStorage.getItem("theme") || "dark";
+  applyTheme(savedTheme);
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+  }
+}
+
 function initTabs() {
   const tabButtons = document.querySelectorAll(".tab-btn");
   const tabSections = document.querySelectorAll(".tab-section");
@@ -79,7 +108,7 @@ function createRepoCard(repo) {
 
   const desc = document.createElement("p");
   desc.className = "repo-desc";
-  desc.textContent = repo.description || "Aucune description renseignée.";
+  desc.textContent = repo.description || "No description provided.";
 
   topDiv.appendChild(title);
   topDiv.appendChild(desc);
@@ -128,7 +157,7 @@ async function loadGitHubRepos() {
     );
 
     if (!response.ok) {
-      throw new Error(`Erreur HTTP : ${response.status}`);
+      throw new Error(`HTTP error: ${response.status}`);
     }
 
     const repos = await response.json();
@@ -139,7 +168,7 @@ async function loadGitHubRepos() {
     grid.innerHTML = "";
 
     if (filteredRepos.length === 0) {
-      grid.innerHTML = '<p class="status-msg">Aucun dépôt public à afficher pour le moment.</p>';
+      grid.innerHTML = '<p class="status-msg">No public repositories to display yet.</p>';
       return;
     }
 
@@ -147,9 +176,10 @@ async function loadGitHubRepos() {
       grid.appendChild(createRepoCard(repo));
     });
   } catch (error) {
-    grid.innerHTML = `<p class="error-msg">Impossible de charger les dépôts GitHub (${error.message}).</p>`;
+    grid.innerHTML = `<p class="error-msg">Unable to load GitHub repositories (${error.message}).</p>`;
   }
 }
 
+initTheme();
 initTabs();
 loadGitHubRepos();
