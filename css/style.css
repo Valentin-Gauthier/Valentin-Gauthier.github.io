@@ -109,40 +109,6 @@ nav {
   border-color: var(--accent-soft-border);
 }
 
-.lang-switch {
-  display: inline-flex;
-  align-items: center;
-  background-color: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 2px;
-  height: 32px;
-}
-
-.lang-btn {
-  background: none;
-  border: none;
-  color: var(--text-muted);
-  font-family: inherit;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  padding: 0 0.5rem;
-  height: 100%;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: color 0.15s ease, background-color 0.15s ease;
-}
-
-.lang-btn:hover {
-  color: var(--text-main);
-}
-
-.lang-btn.active {
-  color: var(--accent);
-  background-color: var(--accent-soft-bg);
-}
-
 .theme-toggle {
   background-color: var(--bg);
   border: 1px solid var(--border);
