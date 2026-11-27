@@ -17,14 +17,17 @@
 
   <header>
     <div class="nav-container">
-      <a href="#home" class="brand" data-tab-link="home">Valentin Gauthier <span>— MSc AI</span></a>
       <div class="header-actions">
         <nav aria-label="Main navigation">
-          <button class="tab-btn active" data-target="home" aria-current="page">Home</button>
-          <button class="tab-btn" data-target="projects">GitHub Projects</button>
-          <button class="tab-btn" data-target="publications">Publications</button>
-          <button class="tab-btn" data-target="cv">CV</button>
+          <button class="tab-btn active" data-target="home" aria-current="page" data-i18n="nav.about">About</button>
+          <button class="tab-btn" data-target="projects" data-i18n="nav.projects">Projects</button>
+          <button class="tab-btn" data-target="publications" data-i18n="nav.publications">Publications</button>
+          <button class="tab-btn" data-target="cv" data-i18n="nav.cv">CV</button>
         </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+        </div>
         <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
           <span class="theme-icon" aria-hidden="true">☀</span>
         </button>
@@ -36,75 +39,52 @@
     <!-- Tab 1: Home -->
     <section id="home" class="tab-section active">
       <div class="hero">
-        <h1>Machine Learning & Deep Learning</h1>
-        <p>
-          Master's student in Artificial Intelligence (M2). My work focuses on deep learning,
-          model optimization, NLP, and deploying AI systems in production.
-        </p>
-        <div class="tags">
-          <span class="tag">PyTorch</span>
-          <span class="tag">Deep Learning</span>
-          <span class="tag">Computer Vision</span>
-          <span class="tag">NLP / LLMs</span>
-          <span class="tag">Python</span>
+        <div class="hero-content">
+          <h1>Valentin Gauthier</h1>
+          <p class="hero-bio" data-i18n="hero.bio">
+            Master's student in Artificial Intelligence (M2). My work focuses on deep learning,
+            model optimization, NLP.
+          </p>
         </div>
-      </div>
-
-      <div class="home-grid">
-        <button type="button" class="home-card" data-tab-link="projects">
-          <span class="home-card-title">GitHub Projects</span>
-          <p class="home-card-desc">Explore my public repositories automatically synced from GitHub.</p>
-          <span class="home-card-cta">View projects →</span>
-        </button>
-
-        <button type="button" class="home-card" data-tab-link="publications">
-          <span class="home-card-title">Publications</span>
-          <p class="home-card-desc">Browse my research papers, preprints, and academic work.</p>
-          <span class="home-card-cta">View publications →</span>
-        </button>
-
-        <button type="button" class="home-card" data-tab-link="cv">
-          <span class="home-card-title">Curriculum Vitae</span>
-          <p class="home-card-desc">Academic background, experience, and skills — viewable online or downloadable as PDF.</p>
-          <span class="home-card-cta">View CV →</span>
-        </button>
+        <img
+          src="https://github.com/Valentin-Gauthier.png"
+          alt="Valentin Gauthier GitHub profile picture"
+          class="hero-avatar"
+          width="160"
+          height="160"
+        >
       </div>
     </section>
 
     <!-- Tab 2: GitHub Projects -->
     <section id="projects" class="tab-section">
       <div class="section-header">
-        <h2>GitHub Projects</h2>
-        <p>Public repositories automatically synced from my GitHub profile.</p>
+        <h2 data-i18n="projects.title">GitHub Projects</h2>
+        <p data-i18n="projects.subtitle">My public repositories.</p>
       </div>
       <div id="projects-grid" class="projects-grid">
-        <p class="status-msg">Loading repositories...</p>
+        <p class="status-msg" data-i18n="projects.loading">Loading repositories...</p>
       </div>
     </section>
 
     <!-- Tab 3: Publications -->
     <section id="publications" class="tab-section">
       <div class="section-header">
-        <h2>Publications</h2>
-        <p>Research papers, preprints, and academic work.</p>
+        <h2 data-i18n="publications.title">Publications</h2>
       </div>
       <div class="publications-list">
-        <div class="empty-state">
-          <p>No publications to display yet.</p>
-        </div>
 
-        <!-- Example publication card (uncomment to add an entry):
         <article class="pub-card">
-          <h3 class="pub-title">Paper Title</h3>
+          <h3 class="pub-title">Speech Disentanglement, Control and Generation with Conditional Sparse Auto-Encoder (not publish)</h3>
           <p class="pub-authors">Valentin Gauthier, Co-author</p>
-          <p class="pub-venue">Conference / Journal — 2026</p>
+          <p class="pub-venue">IEEE SPL — 2026</p>
           <div class="pub-links">
             <a href="#" target="_blank" rel="noopener noreferrer" class="pub-link">PDF</a>
             <a href="#" target="_blank" rel="noopener noreferrer" class="pub-link">arXiv</a>
             <a href="#" target="_blank" rel="noopener noreferrer" class="pub-link">Code</a>
           </div>
         </article>
-        -->
+       
       </div>
     </section>
 
@@ -112,27 +92,37 @@
     <section id="cv" class="tab-section">
       <div class="cv-toolbar">
         <div class="section-header no-margin">
-          <h2>Curriculum Vitae</h2>
-          <p>View online or download as PDF.</p>
+          <h2 data-i18n="cv.title">Curriculum Vitae</h2>
+          <p data-i18n="cv.subtitle">View online or download as PDF.</p>
         </div>
-        <a href="assets/cv.pdf" download="CV_Valentin_Gauthier.pdf" class="btn-primary">
+        <a href="assets/cv.pdf" download="CV_Valentin_Gauthier.pdf" class="btn-primary" data-i18n="cv.download">
           Download CV (PDF)
         </a>
       </div>
       <object data="assets/cv.pdf" type="application/pdf" class="cv-viewer">
         <p class="fallback-msg">
-          Unable to display the PDF preview directly in this browser.
-          <a href="assets/cv.pdf">Click here to open or download the CV</a>.
+          <span data-i18n="cv.fallbackText">Unable to display the PDF preview directly in this browser.</span>
+          <a href="assets/cv.pdf" data-i18n="cv.fallbackLink">Click here to open or download the CV</a>.
         </p>
       </object>
     </section>
   </main>
 
   <footer>
-    <p>
-      Find all of my code on
-      <a href="https://github.com/Valentin-Gauthier" target="_blank" rel="noopener noreferrer">GitHub (@Valentin-Gauthier)</a>
-    </p>
+    <div class="social-links" aria-label="Social links">
+      <a href="https://github.com/Valentin-Gauthier" target="_blank" rel="noopener noreferrer" class="social-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a href="https://www.linkedin.com/in/valentingauthier15/" target="_blank" rel="noopener noreferrer" class="social-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+        <span>LinkedIn</span>
+      </a>
+      <!-- <a href="https://www.instagram.com/valentin_gauthier" target="_blank" rel="noopener noreferrer" class="social-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
+        <span>Instagram</span>
+      </a> -->
+    </div>
   </footer>
 
 </body>
