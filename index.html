@@ -4,325 +4,112 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Valentin Gauthier</title>
-  <style>
-    :root {
-      --bg: #fafafa;
-      --surface: #ffffff;
-      --text-main: #18181b;
-      --text-muted: #52525b;
-      --border: #e4e4e7;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background-color: var(--bg);
-      color: var(--text-main);
-      line-height: 1.6;
-    }
-
-    /* Barre de navigation */
-    header {
-      background-color: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-
-    .nav-container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 1rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .brand {
-      font-weight: 700;
-      font-size: 1.15rem;
-      color: var(--text-main);
-      text-decoration: none;
-    }
-
-    .brand span {
-      font-weight: 400;
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    nav {
-      display: flex;
-      gap: 0.5rem;
-    }
-
-    .tab-btn {
-      background: none;
-      border: 1px solid transparent;
-      padding: 0.45rem 0.9rem;
-      border-radius: 6px;
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .tab-btn:hover {
-      color: var(--text-main);
-      background-color: var(--bg);
-    }
-
-    .tab-btn.active {
-      color: var(--accent);
-      background-color: #eff6ff;
-      border-color: #bfdbfe;
-    }
-
-    /* Contenu principal */
-    main {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 2.5rem 1.5rem;
-    }
-
-    .hero {
-      margin-bottom: 2.5rem;
-      padding-bottom: 2rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero h1 {
-      font-size: 2rem;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.5rem;
-    }
-
-    .hero p {
-      color: var(--text-muted);
-      max-width: 680px;
-      font-size: 1.05rem;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 1rem;
-    }
-
-    .tag {
-      font-size: 0.8rem;
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      padding: 0.2rem 0.65rem;
-      border-radius: 999px;
-      color: var(--text-muted);
-    }
-
-    /* Sections par onglets */
-    .tab-section {
-      display: none;
-    }
-
-    .tab-section.active {
-      display: block;
-    }
-
-    .section-header {
-      margin-bottom: 1.5rem;
-    }
-
-    .section-header h2 {
-      font-size: 1.4rem;
-      margin-bottom: 0.25rem;
-    }
-
-    .section-header p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    /* Grille de projets (3 colonnes sur grand écran) */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .repo-card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .repo-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-    }
-
-    .repo-title {
-      font-weight: 600;
-      font-size: 1.05rem;
-      color: var(--accent);
-      margin-bottom: 0.5rem;
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .repo-desc {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 1.25rem;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .repo-meta {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    .meta-item {
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    .lang-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    /* Section CV */
-    .cv-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 1rem;
-    }
-
-    .btn-primary {
-      display: inline-block;
-      background-color: var(--accent);
-      color: #ffffff;
-      text-decoration: none;
-      padding: 0.55rem 1.1rem;
-      border-radius: 6px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: background-color 0.15s ease;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
-    }
-
-    .cv-viewer {
-      width: 100%;
-      height: 820px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background-color: var(--surface);
-    }
-
-    footer {
-      max-width: 1080px;
-      margin: 3rem auto 0;
-      padding: 1.5rem;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    footer a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-  </style>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
 </head>
 <body>
 
   <header>
     <div class="nav-container">
-      <a href="#projects" class="brand">Valentin Gauthier <span>— M2 IA</span></a>
+      <a href="#home" class="brand" data-tab-link="home">Valentin Gauthier <span>— M2 IA</span></a>
       <nav aria-label="Navigation principale">
-        <button class="tab-btn active" data-target="projects">Projets GitHub</button>
-        <button class="tab-btn" data-target="cv">Curriculum Vitae</button>
+        <button class="tab-btn active" data-target="home" aria-current="page">Accueil</button>
+        <button class="tab-btn" data-target="projects">Projets GitHub</button>
+        <button class="tab-btn" data-target="publications">Publications</button>
+        <button class="tab-btn" data-target="cv">CV</button>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="hero">
-      <h1>Machine Learning & Deep Learning</h1>
-      <p>
-        Étudiant en Master 2 Intelligence Artificielle. Je m'intéresse à l'apprentissage profond,
-        l'optimisation de modèles, le NLP et la mise en production de systèmes d'IA.
-      </p>
-      <div class="tags">
-        <span class="tag">PyTorch</span>
-        <span class="tag">Deep Learning</span>
-        <span class="tag">Computer Vision</span>
-        <span class="tag">NLP / LLMs</span>
-        <span class="tag">Python</span>
+    <!-- Onglet 1 : Accueil -->
+    <section id="home" class="tab-section active">
+      <div class="hero">
+        <h1>Machine Learning & Deep Learning</h1>
+        <p>
+          Étudiant en Master 2 Intelligence Artificielle. Je m'intéresse à l'apprentissage profond,
+          l'optimisation de modèles, le NLP et la mise en production de systèmes d'IA.
+        </p>
+        <div class="tags">
+          <span class="tag">PyTorch</span>
+          <span class="tag">Deep Learning</span>
+          <span class="tag">Computer Vision</span>
+          <span class="tag">NLP / LLMs</span>
+          <span class="tag">Python</span>
+        </div>
+      </div>
+
+      <div class="home-grid">
+        <button type="button" class="home-card" data-tab-link="projects">
+          <span class="home-card-title">Projets GitHub</span>
+          <p class="home-card-desc">Explorer mes dépôts publics synchronisés automatiquement depuis GitHub.</p>
+          <span class="home-card-cta">Voir les projets →</span>
+        </button>
+
+        <button type="button" class="home-card" data-tab-link="publications">
+          <span class="home-card-title">Publications</span>
+          <p class="home-card-desc">Consulter mes articles de recherche, prépublications et travaux académiques.</p>
+          <span class="home-card-cta">Voir les publications →</span>
+        </button>
+
+        <button type="button" class="home-card" data-tab-link="cv">
+          <span class="home-card-title">Curriculum Vitae</span>
+          <p class="home-card-desc">Parcours académique, expériences et compétences consultables ou téléchargeables en PDF.</p>
+          <span class="home-card-cta">Consulter le CV →</span>
+        </button>
       </div>
     </section>
 
-    <!-- Onglet 1 : Projets GitHub -->
-    <section id="projects" class="tab-section active">
+    <!-- Onglet 2 : Projets GitHub -->
+    <section id="projects" class="tab-section">
       <div class="section-header">
-        <h2>Projets publics</h2>
-        <p>Sélection synchronisée automatiquement depuis mes dépôts GitHub.</p>
+        <h2>Projets GitHub</h2>
+        <p>Sélection synchronisée automatiquement depuis mes dépôts publics GitHub.</p>
       </div>
       <div id="projects-grid" class="projects-grid">
-        <p style="color: var(--text-muted);">Chargement des dépôts...</p>
+        <p class="status-msg">Chargement des dépôts...</p>
       </div>
     </section>
 
-    <!-- Onglet 2 : CV -->
+    <!-- Onglet 3 : Publications -->
+    <section id="publications" class="tab-section">
+      <div class="section-header">
+        <h2>Publications</h2>
+        <p>Articles de recherche, prépublications et travaux académiques.</p>
+      </div>
+      <div class="publications-list">
+        <div class="empty-state">
+          <p>Aucune publication à afficher pour le moment.</p>
+        </div>
+
+        <!-- Exemple de carte publication à décommenter pour en ajouter une :
+        <article class="pub-card">
+          <h3 class="pub-title">Titre de l'article</h3>
+          <p class="pub-authors">Valentin Gauthier, Co-auteur</p>
+          <p class="pub-venue">Conférence / Journal — 2026</p>
+          <div class="pub-links">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="pub-link">PDF</a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="pub-link">arXiv</a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="pub-link">Code</a>
+          </div>
+        </article>
+        -->
+      </div>
+    </section>
+
+    <!-- Onglet 4 : CV -->
     <section id="cv" class="tab-section">
       <div class="cv-toolbar">
-        <div class="section-header" style="margin-bottom: 0;">
+        <div class="section-header no-margin">
           <h2>Curriculum Vitae</h2>
           <p>Consultable en ligne ou téléchargeable au format PDF.</p>
         </div>
-        <!-- Place ton fichier PDF dans un dossier assets/ sous le nom cv.pdf -->
         <a href="assets/cv.pdf" download="CV_Valentin_Gauthier.pdf" class="btn-primary">
           Télécharger le CV (PDF)
         </a>
       </div>
       <object data="assets/cv.pdf" type="application/pdf" class="cv-viewer">
-        <p style="padding: 2rem; color: var(--text-muted);">
+        <p class="fallback-msg">
           Impossible d'afficher l'aperçu PDF directement dans ce navigateur.
           <a href="assets/cv.pdf">Clique ici pour ouvrir ou télécharger le CV</a>.
         </p>
@@ -337,123 +124,5 @@
     </p>
   </footer>
 
-  <script>
-    // 1. Gestion de la navigation par onglets
-    const tabButtons = document.querySelectorAll(".tab-btn");
-    const tabSections = document.querySelectorAll(".tab-section");
-
-    tabButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const targetId = btn.dataset.target;
-
-        tabButtons.forEach((b) => b.classList.remove("active"));
-        tabSections.forEach((s) => s.classList.remove("active"));
-
-        btn.classList.add("active");
-        document.getElementById(targetId).classList.add("active");
-      });
-    });
-
-    // 2. Couleurs associées aux langages ML/Data
-    const languageColors = {
-      Python: "#3572A5",
-      "Jupyter Notebook": "#DA5B0B",
-      "C++": "#f34b7d",
-      C: "#555555",
-      CUDA: "#3A4E3A",
-      JavaScript: "#f1e05a",
-      HTML: "#e34c26",
-      CSS: "#563d7c",
-      Shell: "#89e051"
-    };
-
-    // 3. Récupération dynamique des dépôts publics GitHub
-    async function loadGitHubRepos() {
-      const username = "Valentin-Gauthier";
-      const grid = document.getElementById("projects-grid");
-
-      try {
-        const response = await fetch(
-          `https://api.github.com/users/${username}/repos?sort=updated&per_page=100`
-        );
-
-        if (!response.ok) {
-          throw new Error(`Erreur HTTP : ${response.status}`);
-        }
-
-        const repos = await response.json();
-
-        // Exclure le dépôt du site lui-même et les éventuels forks sans description
-        const filteredRepos = repos.filter(
-          (repo) => repo.name.toLowerCase() !== `${username.toLowerCase()}.github.io`
-        );
-
-        grid.innerHTML = "";
-
-        if (filteredRepos.length === 0) {
-          grid.innerHTML = "<p>Aucun dépôt public à afficher pour le moment.</p>";
-          return;
-        }
-
-        filteredRepos.forEach((repo) => {
-          const card = document.createElement("a");
-          card.className = "repo-card";
-          card.href = repo.html_url;
-          card.target = "_blank";
-          card.rel = "noopener noreferrer";
-
-          const topDiv = document.createElement("div");
-
-          const title = document.createElement("div");
-          title.className = "repo-title";
-          title.textContent = repo.name;
-
-          const desc = document.createElement("p");
-          desc.className = "repo-desc";
-          desc.textContent = repo.description || "Aucune description renseignée.";
-
-          topDiv.appendChild(title);
-          topDiv.appendChild(desc);
-
-          const meta = document.createElement("div");
-          meta.className = "repo-meta";
-
-          if (repo.language) {
-            const langItem = document.createElement("span");
-            langItem.className = "meta-item";
-
-            const dot = document.createElement("span");
-            dot.className = "lang-dot";
-            dot.style.backgroundColor = languageColors[repo.language] || "#8b949e";
-
-            const langText = document.createElement("span");
-            langText.textContent = repo.language;
-
-            langItem.appendChild(dot);
-            langItem.appendChild(langText);
-            meta.appendChild(langItem);
-          }
-
-          const starsItem = document.createElement("span");
-          starsItem.className = "meta-item";
-          starsItem.textContent = `★ ${repo.stargazers_count}`;
-          meta.appendChild(starsItem);
-
-          const forksItem = document.createElement("span");
-          forksItem.className = "meta-item";
-          forksItem.textContent = `⑂ ${repo.forks_count}`;
-          meta.appendChild(forksItem);
-
-          card.appendChild(topDiv);
-          card.appendChild(meta);
-          grid.appendChild(card);
-        });
-      } catch (error) {
-        grid.innerHTML = `<p style="color: #dc2626;">Impossible de charger les dépôts GitHub (${error.message}).</p>`;
-      }
-    }
-
-    loadGitHubRepos();
-  </script>
 </body>
 </html>
