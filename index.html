@@ -1,15 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Valentin Gauthier</title>
-  <script>
-    (function () {
-      const savedTheme = localStorage.getItem("theme");
-      document.documentElement.dataset.theme = savedTheme === "light" ? "light" : "dark";
-    })();
-  </script>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
@@ -17,28 +11,22 @@
 
   <header>
     <div class="nav-container">
-      <div class="header-actions">
-        <nav aria-label="Main navigation">
-          <button class="tab-btn active" data-target="home" aria-current="page">About</button>
-          <button class="tab-btn" data-target="projects">Projects</button>
-          <button class="tab-btn" data-target="publications">Publications</button>
-          <a href="#" target="" rel="noopener noreferrer"><button class="tab-btn" data-target="#">CV</button></a>
-        </nav>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
-          <span class="theme-icon" aria-hidden="true">☀</span>
-        </button>
-      </div>
+      <nav aria-label="Main navigation">
+        <button type="button" class="tab-btn active" data-target="home" aria-current="page">About</button>
+        <button type="button" class="tab-btn" data-target="projects">Projects</button>
+        <button type="button" class="tab-btn" data-target="publications">Publications</button>
+        <a href="#" rel="noopener noreferrer" class="tab-btn">CV</a>
+      </nav>
     </div>
   </header>
 
   <main>
-    <!-- Tab 1: Home -->
     <section id="home" class="tab-section active">
       <div class="hero">
         <div class="hero-content">
           <h1>Valentin Gauthier</h1>
           <p class="hero-bio">
-            Second-year Master’s student in AI at Le Mans University (LIUM), focusing on Deep Learning, model optimization, and applied Machine Learning.
+            Second-year Master’s student in AI at Le Mans University (LIUM), focusing on Deep Learning, interpretability, model optimization, and applied Machine Learning.
           </p>
         </div>
         <img
@@ -51,7 +39,6 @@
       </div>
     </section>
 
-    <!-- Tab 2: GitHub Projects -->
     <section id="projects" class="tab-section">
       <div class="section-header">
         <h2>GitHub Projects</h2>
@@ -62,7 +49,6 @@
       </div>
     </section>
 
-    <!-- Tab 3: Publications -->
     <section id="publications" class="tab-section">
       <div class="section-header">
         <h2>Publications</h2>
@@ -70,16 +56,15 @@
       <div class="publications-list">
 
         <article class="pub-card">
-          <h3 class="pub-title">Speech Disentanglement, Control and Generation with Conditional Sparse Auto-Encoder (not published)</h3>
+          <h3 class="pub-title">Speech Disentanglement... (not published)</h3>
           <p class="pub-authors">Valentin Gauthier, Co-author</p>
-          <p class="pub-venue">IEEE SPL — 2026</p>
+          <p class="pub-venue">Unknown — 2026</p>
           <div class="pub-links">
             <a href="#" target="_blank" rel="noopener noreferrer" class="pub-link">PDF</a>
             <a href="#" target="_blank" rel="noopener noreferrer" class="pub-link">arXiv</a>
             <a href="#" target="_blank" rel="noopener noreferrer" class="pub-link">Code</a>
           </div>
         </article>
-       
       </div>
     </section>
   </main>
@@ -94,10 +79,10 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
         <span>LinkedIn</span>
       </a>
-      <!-- <a href="" target="_blank" rel="noopener noreferrer" class="social-link">
+      <a href="https://www.instagram.com/valentin.gthier?evlk=MWNzMDl0eWxzNDBhbA==" target="_blank" rel="noopener noreferrer" class="social-link">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
         <span>Instagram</span>
-      </a> -->
+      </a> 
     </div>
   </footer>
 

@@ -12,39 +12,9 @@ const LANGUAGE_COLORS = {
   Shell: "#89e051"
 };
 
-function initTheme() {
-  const toggleBtn = document.getElementById("theme-toggle");
-  const icon = toggleBtn ? toggleBtn.querySelector(".theme-icon") : null;
-
-  function applyTheme(theme) {
-    const resolved = theme === "light" ? "light" : "dark";
-    document.documentElement.dataset.theme = resolved;
-    localStorage.setItem("theme", resolved);
-
-    if (toggleBtn && icon) {
-      const isDark = resolved === "dark";
-      icon.textContent = isDark ? "☀" : "☾";
-      const label = isDark ? "Switch to light mode" : "Switch to dark mode";
-      toggleBtn.setAttribute("aria-label", label);
-      toggleBtn.setAttribute("title", label);
-    }
-  }
-
-  const savedTheme = localStorage.getItem("theme") || "dark";
-  applyTheme(savedTheme);
-
-  if (toggleBtn) {
-    toggleBtn.addEventListener("click", () => {
-      const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
-      applyTheme(current === "dark" ? "light" : "dark");
-    });
-  }
-}
-
 function initTabs() {
-  const tabButtons = document.querySelectorAll(".tab-btn");
+  const tabButtons = document.querySelectorAll(".tab-btn[data-target]");
   const tabSections = document.querySelectorAll(".tab-section");
-  const tabLinks = document.querySelectorAll("[data-tab-link]");
   const validTabIds = new Set(Array.from(tabSections, (section) => section.id));
 
   function activateTab(targetId, updateHash = true) {
@@ -73,13 +43,6 @@ function initTabs() {
 
   tabButtons.forEach((btn) => {
     btn.addEventListener("click", () => activateTab(btn.dataset.target));
-  });
-
-  tabLinks.forEach((link) => {
-    link.addEventListener("click", (event) => {
-      event.preventDefault();
-      activateTab(link.dataset.tabLink);
-    });
   });
 
   window.addEventListener("hashchange", () => {
@@ -180,6 +143,5 @@ async function loadGitHubRepos() {
   }
 }
 
-initTheme();
 initTabs();
 loadGitHubRepos();
